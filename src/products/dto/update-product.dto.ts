@@ -1,0 +1,13 @@
+// src/products/dto/create-product.dto.ts
+import { IsString, IsNumber, IsNotEmpty, Min, IsOptional } from 'class-validator';
+
+export class UpdateProductDto {
+  @IsString()
+  @IsOptional()
+  name?: string;
+
+  @IsNumber()
+  @Min(0) // Preço não pode ser negativo
+  @IsOptional()
+  price?: number;
+}
